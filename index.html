@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zillion Restaurant &amp; Catering — Eket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --oxblood:#7A2A1E;
+    --ember:#C77A34;
+    --leaf:#1E2B22;
+    --ivory:#F3ECDD;
+    --gold:#B8863C;
+    --ink:#22201C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---- top simmer bar, the signature motif ---- */
+  .simmer-bar{
+    height:5px;
+    background:linear-gradient(90deg,var(--oxblood),var(--ember),var(--gold),var(--ember),var(--oxblood));
+    background-size:200% 100%;
+    animation:simmer 6s linear infinite;
+  }
+  @keyframes simmer{ to{background-position:200% 0;} }
+  @media (prefers-reduced-motion:reduce){ .simmer-bar{animation:none;} }
+
+  /* ---- header / hero ---- */
+  header{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(199,122,52,0.35), transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(122,42,30,0.55), transparent 60%),
+      linear-gradient(160deg, var(--leaf) 0%, var(--ink) 70%);
+    color:var(--ivory);
+    padding:100px 24px 90px;
+    text-align:center;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.35), transparent 40%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid rgba(184,134,60,0.5);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  header h1{
+    font-size:clamp(2.1rem,6vw,3.4rem);
+    max-width:14ch;
+    margin:0 auto 16px;
+  }
+  header p.tag{
+    color:#D9CDB8;
+    font-size:1.02rem;
+    max-width:38ch;
+    margin:0 auto 34px;
+  }
+  .btn-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:#25D366; color:#0d3320; }
+  .btn-primary:hover{ box-shadow:0 8px 20px rgba(37,211,102,0.35); }
+  .btn-ghost{ border:1px solid rgba(243,236,221,0.4); color:var(--ivory); }
+  .btn-ghost:hover{ background:rgba(243,236,221,0.08); }
+
+  /* ---- nav ---- */
+  nav{
+    display:flex; justify-content:center; gap:28px;
+    background:var(--ink); padding:16px; flex-wrap:wrap;
+    position:sticky; top:0; z-index:10;
+    border-bottom:1px solid rgba(184,134,60,0.25);
+  }
+  nav a{
+    color:#D9CDB8; text-decoration:none; font-size:0.82rem;
+    letter-spacing:0.08em; text-transform:uppercase; font-weight:500;
+  }
+  nav a:hover{ color:var(--gold); }
+
+  section{ padding:64px 24px; max-width:760px; margin:0 auto; }
+  .kicker{
+    display:block; font-size:0.72rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--oxblood); font-weight:600; margin-bottom:10px;
+  }
+  h2{ font-size:1.9rem; margin-bottom:8px; }
+  .section-intro{ color:#5c554b; max-width:52ch; margin-bottom:34px; }
+
+  /* ---- signature dish highlight ---- */
+  .signature-dish{
+    background:var(--leaf); color:var(--ivory);
+    border-radius:12px; padding:32px; display:flex; gap:22px; align-items:center;
+    margin-bottom:40px;
+  }
+  .signature-dish .steam{ font-size:2.2rem; line-height:1; flex-shrink:0; }
+  .signature-dish h3{ font-size:1.3rem; color:var(--gold); margin-bottom:6px; }
+  .signature-dish p{ color:#D9CDB8; font-size:0.95rem; }
+
+  /* ---- menu, styled like a ticket / receipt ---- */
+  .menu-list{ border-top:1px solid #d8cdb5; }
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0; border-bottom:1px solid #d8cdb5;
+  }
+  .menu-item .name{ font-weight:600; }
+  .menu-item .desc{ display:block; font-size:0.82rem; color:#7a7264; font-weight:400; margin-top:2px; }
+  .menu-item .price{ font-family:'Fraunces',serif; font-weight:600; color:var(--oxblood); white-space:nowrap; padding-left:16px; }
+  .tag-signature{
+    display:inline-block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.06em;
+    background:var(--gold); color:#fff; padding:2px 7px; border-radius:4px; margin-left:8px;
+    vertical-align:middle;
+  }
+
+  /* ---- gallery ---- */
+  .gallery{ display:grid; grid-template-columns:1.3fr 1fr; gap:12px; }
+  .gallery .ph{
+    background:linear-gradient(135deg,#e7dcc2,#d8c9a3);
+    border-radius:10px; min-height:180px;
+    display:flex; align-items:center; justify-content:center;
+    color:#8a7c5c; font-size:0.78rem; text-align:center; padding:16px;
+    border:1px dashed #b8a97e;
+  }
+  .gallery .ph.tall{ grid-row:span 2; min-height:376px; }
+
+  /* ---- visit / info ---- */
+  .info-card{
+    background:#fff; border:1px solid #e5dcc7; border-radius:12px; padding:28px;
+    display:grid; gap:14px;
+  }
+  .info-row{ display:flex; gap:12px; align-items:flex-start; font-size:0.95rem; }
+  .info-row .ic{ color:var(--oxblood); font-size:1.1rem; width:22px; text-align:center; }
+
+  .cta-final{ text-align:center; padding:70px 24px; background:var(--leaf); color:var(--ivory); }
+  .cta-final h2{ color:var(--ivory); }
+  .cta-final p{ color:#D9CDB8; margin-bottom:26px; }
+
+  footer{ text-align:center; padding:26px; background:var(--ink); color:#8a8378; font-size:0.78rem; }
+
+  /* subtle reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (max-width:520px){
+    .gallery{ grid-template-columns:1fr 1fr; }
+    .signature-dish{ flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="simmer-bar"></div>
+
+<header>
+  <span class="eyebrow">Eket · Akwa Ibom</span>
+  <h1>Zillion Restaurant &amp; Catering</h1>
+  <p class="tag">Fresh Nigerian dishes, made to order — home of the fisherman soup people in Eket talk about long after the plate is empty.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://wa.me/2348021365418" target="_blank">Order on WhatsApp</a>
+    <a class="btn btn-ghost" href="#menu">See the menu</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#menu">Menu</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#visit">Visit</a>
+</nav>
+
+<section id="about" class="reveal">
+  <span class="kicker">Since day one</span>
+  <h2>Cooked fresh, never rushed</h2>
+  <p class="section-intro">Every order is prepared from scratch — most dishes are ready in 20 to 30 minutes. It's part of why regulars call ahead on weekends, when the dining room fills up fast.</p>
+  <div class="signature-dish">
+    <div class="steam">🍲</div>
+    <div>
+      <h3>The Fisherman Soup</h3>
+      <p>Our most-requested dish, and the one reviewers keep coming back to. Rich, slow-simmered, and served hot.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="reveal">
+  <span class="kicker">On the menu</span>
+  <h2>A few favourites</h2>
+  <p class="section-intro">Full catering menus available on request — plated meals, small chops, and buffet setups for events of any size.</p>
+  <div class="menu-list">
+    <div class="menu-item">
+      <span class="name">Fisherman Soup<span class="tag-signature">Signature</span><span class="desc">Slow-simmered seafood broth, served hot</span></span>
+      <span class="price">₦2,500</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Fried Rice &amp; Chicken<span class="desc">Garden vegetables, grilled chicken</span></span>
+      <span class="price">₦2,000</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Jollof Rice &amp; Beef<span class="desc">Classic party jollof, slow-braised beef</span></span>
+      <span class="price">₦1,800</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Event Catering<span class="desc">Plated or buffet, minimum 20 guests</span></span>
+      <span class="price">On request</span>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="reveal">
+  <span class="kicker">Inside Zillion</span>
+  <h2>A look around</h2>
+  <p class="section-intro">Swap these placeholders for real photos — the food display and dining room shots from your Google listing work perfectly here.</p>
+  <div class="gallery">
+    <div class="ph tall">Main food display photo<br>(steel trays / buffet shot)</div>
+    <div class="ph">Dining room photo</div>
+    <div class="ph">A plated dish close-up</div>
+  </div>
+</section>
+
+<section id="visit" class="reveal">
+  <span class="kicker">Find us</span>
+  <h2>Visit or order in</h2>
+  <div class="info-card">
+    <div class="info-row"><span class="ic">📍</span><span>44 Enen Ekpene Rd, Eket 524101, Akwa Ibom</span></div>
+    <div class="info-row"><span class="ic">🕐</span><span>Open daily · Closes 10pm</span></div>
+    <div class="info-row"><span class="ic">📞</span><span>0802 136 5418</span></div>
+  </div>
+</section>
+
+<div class="cta-final reveal">
+  <h2>Hungry already?</h2>
+  <p>Message us on WhatsApp and we'll have it ready by the time you get here.</p>
+  <a class="btn btn-primary" href="https://wa.me/2348021365418" target="_blank">Order on WhatsApp</a>
+</div>
+
+<footer>&copy; 2026 Zillion Restaurant and Catering · Eket, Akwa Ibom</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
